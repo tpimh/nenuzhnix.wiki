@@ -1,2 +1,2 @@
-- Installation
-- Add a package
+- [installation](installation)
+- [add a package](add-a-package)
