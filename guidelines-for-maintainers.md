@@ -1,0 +1,2 @@
+- follow [filesystem guidlines](nenuzhnix-filesystem-guidelines) when building packages
+- try to keep it lowercase: avoid unnecessary capitalization in any names, descriptions, texts seen by the end user
