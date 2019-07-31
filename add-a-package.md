@@ -37,6 +37,9 @@ in order to add a new package to nenuzhnix you will need to create 3 files: `con
 - prefer using `#!/bin/sh -e` as shebang for this script, keep the script POSIX shell compatible
 
 **rules: build**
+- save your patches with `.patch` extension in `opkg` directory and apply with `patch -p1`
+- disable rpath
+- only build dynamic (shared) libraries and executables if possible, disable static build
 - if multiple configure systems are available for a package, prefer `cmake` if it doesn't hurt required feature set
 - if multiple build systems are available for a package, prefer `ninja` (use `ninjahelper` wrapper)
 
