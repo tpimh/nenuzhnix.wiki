@@ -48,3 +48,34 @@ in order to add a new package to nenuzhnix you will need to create 3 files: `con
 
 **rules: clean**
 - use your build system's `clean` target if available (doesn't make much sense, but just do it)
+
+**rules skeleton** (replace pkgname and use actual build, install and clean commands):
+```shell
+#!/bin/sh -e
+
+PACKAGE=pkgname
+
+case "$1" in
+  build)
+    # patch
+    # configure
+    # make
+    ;;
+
+  install)
+    rm -rf /tmp/$PACKAGE
+    mkdir -p /tmp/$PACKAGE
+    export DESTDIR=/tmp/$PACKAGE
+    # make install
+    ;;
+
+  clean)
+    # make clean
+    ;;
+
+  *)
+    echo unknown argument $1
+    exit 1
+    ;;
+esac
+```
