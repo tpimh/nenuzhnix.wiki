@@ -44,7 +44,7 @@ in order to add a new package to nenuzhnix you will need to create 3 files: `con
 - if multiple build systems are available for a package, prefer `ninja` (use `ninjahelper` wrapper)
 
 **rules: install**
-- follow [filesystem guidlines](nenuzhnix-filesystem-guidelines) when building packages
+- check that you were following [filesystem guidlines](nenuzhnix-filesystem-guidelines) when building the package
 
 **rules: clean**
 - use your build system's `clean` target if available (doesn't make much sense, but just do it)
