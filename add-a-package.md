@@ -1,4 +1,4 @@
-# instructions for maintainers
+## instructions for maintainers
 in order to add a new package to nenuzhnix you will need to create 3 files: `control`, `rules` and `source`
 
 1. create a directory on the top level of this repo (the name of the directory is the name of the package)
