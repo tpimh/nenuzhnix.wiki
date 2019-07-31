@@ -1,5 +1,7 @@
-# how to install nenuzhnix
+## how to install nenuzhnix
 
-## qemu
+### docker
 
-## real hardware
+### qemu
+
+### real hardware
