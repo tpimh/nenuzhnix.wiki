@@ -9,19 +9,39 @@ in order to add a new package to nenuzhnix you will need to create 3 files: `con
 `control` is a text file that describes your package. it is a key-value database with the following fields:
 
 * Architecture:
-* Depends:
+* Depends: (optional)
 * Description:
 * Maintainer:
 * Package:
-* Provides:
+* Provides: (optional)
 * Version:
 
-### rules
-`rules` is a build script for your package. it should be executable and have shebang as it's first line.
+**remember:**
+- try to keep it lowercase: avoid unnecessary capitalization in any names, descriptions and texts seen by the user
 
 ### source
 `source` is a text file that describes the source of your package. it is similar design to `control` file and has the following fields:
 
-* Filename:
+* Filename: (optional, default: `${PKG}-${VER}.tar.gz`)
 * MD5:
 * Repo:
+
+**remember:**
+- for package source prefer `tar.gz` format (if not available, use `tar.xz`, if not available, use `tar.bz2`)
+- replace as much as possible with variables `${PKG}`, `${VER}`, `${BASEVER}`, `${SUFFIX}` to the point where it gets ridiculous (bonus point if you can find `${PKG}` in `MD5`)
+
+### rules
+`rules` is a build script for your package. it should be executable and have shebang as it's first line. it should accept `build`, `install` or `clean` as it's first argument and fail in case anything else is used as argument.
+
+**remember:**
+- prefer using `#!/bin/sh -e` as shebang for this script, keep the script POSIX shell compatible
+
+**rules: build**
+- if multiple configure systems are available for a package, prefer `cmake` if it doesn't hurt required feature set
+- if multiple build systems are available for a package, prefer `ninja` (use `ninjahelper` wrapper)
+
+**rules: install**
+- follow [filesystem guidlines](nenuzhnix-filesystem-guidelines) when building packages
+
+**rules: clean**
+- use your build system's `clean` target if available (doesn't make much sense, but just do it)
