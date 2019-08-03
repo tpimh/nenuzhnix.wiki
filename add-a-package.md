@@ -40,11 +40,12 @@ in order to add a new package to nenuzhnix you will need to create 3 files: `con
 - save your patches with `.patch` extension in `opkg` directory and apply with `patch -p1`
 - disable rpath
 - only build dynamic (shared) libraries and executables if possible, disable static build
-- if multiple configure systems are available for a package, prefer `cmake` if it doesn't hurt required feature set
+- if multiple configure systems are available for a package, prefer `cmake` or `meson` if it doesn't hurt required feature set
 - if multiple build systems are available for a package, prefer `ninja` (use `ninjahelper` wrapper)
 
 **rules: install**
 - check that you were following [filesystem guidlines](nenuzhnix-filesystem-guidelines) when building the package
+- make sure that all binaries to be included in a package are stripped and do not have debug information
 
 **rules: clean**
 - use your build system's `clean` target if available (doesn't make much sense, but just do it)
