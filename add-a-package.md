@@ -42,6 +42,7 @@ in order to add a new package to nenuzhnix you will need to create 3 files: `con
 - only build dynamic (shared) libraries and executables if possible, disable static build
 - if multiple configure systems are available for a package, prefer `cmake` or `meson` if it doesn't hurt required feature set
 - if multiple build systems are available for a package, prefer `ninja` (use `ninjahelper` wrapper)
+- if using `autotools`, always execute `autoreconf -f -i` before `./configure`
 
 **rules: install**
 - check that you were following [filesystem guidlines](nenuzhnix-filesystem-guidelines) when building the package
