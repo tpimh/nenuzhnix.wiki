@@ -45,7 +45,7 @@ in order to add a new package to nenuzhnix you will need to create 3 files: `con
 - if using `autotools`, always execute `autoreconf -f -i` before `./configure`
 
 **rules: install**
-- check that you were following [filesystem guidlines](nenuzhnix-filesystem-guidelines) when building the package
+- check that you were following [filesystem guidelines](nenuzhnix-filesystem-guidelines) when building the package
 - make sure that all binaries to be included in a package are stripped and do not have debug information
 
 **rules: clean**
