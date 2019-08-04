@@ -1,5 +1,5 @@
 ## instructions for maintainers
-in order to add a new package to nenuzhnix you will need to create 3 files: `control`, `rules` and `source` (technically the last one is optional if there is no external sources, but generally every package needs it)
+in order to add a new package to nenuzhnix you will need to create 3 files: `control`, `rules` and `source` (technically the last one is optional if there is no external sources, but generally almost every package needs it)
 
 1. create a directory on the top level of this repo (the name of the directory is the name of the package)
 2. create `opkg` directory inside your package directory
